@@ -2,3 +2,5 @@
 function openDonationCenters() {
     window.location.href = "centers.html";
 }
+
+//hello
