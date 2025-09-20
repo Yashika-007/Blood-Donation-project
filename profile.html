@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile - QuickBlood</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #ffe5e5;
+    }
+
+    /* Navigation Bar */  
+    nav {  
+        background-color:#E43636;  
+        display: flex;  
+        justify-content: space-between;  
+        align-items: center;  
+        padding: 12px 20px;  
+        color: white;  
+        position: fixed;    /* always stay at top */
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;      /* make sure it's above everything */
+    }  
+    nav .logo {  
+        font-size: 20px;  
+        font-weight: bold;  
+        color:white;  
+        display: flex;  
+        align-items: center;  
+        gap: 10px;  
+    }  
+    nav .logo img {  
+        width: 40px;  
+    }  
+    nav ul {  
+        list-style: none;  
+        display: flex;  
+        gap: 20px;  
+        align-items: center;  
+        margin: 0;
+    }  
+    nav ul li {  
+        display: inline;  
+    }  
+    nav ul li a {  
+        text-decoration: none;  
+        color:white;  
+        padding: 8px 12px;  
+        transition: background 0.3s, color 0.3s;  
+    }  
+    nav ul li a:hover {  
+        background-color: red;  
+        border-radius: 13px;  
+        color: white;  
+    }  
+
+    /* Profile Section */
+    .profile-container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      width: 400px;
+      text-align: center;
+      margin: 120px auto; /* push down below navbar */
+    }
+
+    h2 {
+      color: red;
+      margin-bottom: 20px;
+    }
+
+    .profile-pic {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 3px solid red;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+
+    input[type="file"] {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      margin: 10px 0 5px;
+      font-weight: bold;
+      color: #444;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    button {
+      background: red;
+      color: white;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #b30000;
+    }
+  </style>
+</head>
+<body>
+  
+<nav>  
+    <div class="logo">  
+        <img src="https://cdn-icons-png.flaticon.com/512/2983/2983931.png" alt="logo">   
+        Quick Blood  
+    </div>  
+    <ul>  
+        <li><a href="index.html">HOME</a></li>  
+        <li><a href="Login.html">LOGIN</a></li>  
+        <li><a href="Search.html">Search DONAR</a></li>  
+    </ul>  
+</nav>  
+
+  <!-- Profile Box -->
+  <div class="profile-container">
+    <h2>My Profile</h2>
+
+    <!-- Profile Picture -->
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Profile Picture" class="profile-pic" id="preview">
+    <input type="file" accept="image/*" onchange="previewImage(event)">
+
+    <!-- Profile Form -->
+    <form>
+      <label for="name">Full Name</label>
+      <input type="text" id="name" placeholder="Enter your name">
+
+      <label for="contact">Contact Number</label>
+      <input type="text" id="contact" placeholder="Enter your phone number">
+
+      <label for="place">Place</label>
+      <input type="text" id="place" placeholder="Enter your city / location">
+
+      <button type="submit">Save Changes</button>
+    </form>
+  </div>
+
+  <script>
+    // Preview uploaded profile picture
+    function previewImage(event) {
+      const reader = new FileReader();
+      reader.onload = function(){
+        const output = document.getElementById('preview');
+        output.src = reader.result;
+      }
+      reader.readAsDataURL(event.target.files[0]);
+    }
+  </script>
+
+</body>
+</html>

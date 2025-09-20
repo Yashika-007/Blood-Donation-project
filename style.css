@@ -1,0 +1,189 @@
+/* ===== Global ===== */
+html, body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    height: 100%;
+    background: url('YOUR_IMAGE_LINK') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* Navigation Bar */
+nav {
+    background-color:#E43636;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    color: white;
+}
+nav .logo {
+    font-size: 20px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+nav .logo img {
+    width: 40px;
+}
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+nav ul li a {
+    text-decoration: none;
+    color:white;
+    padding: 8px 12px;
+    transition: background 0.3s, color 0.3s;
+}
+nav ul li a:hover {
+    background-color: red;
+    border-radius: 13px;
+}
+
+/* Profile Image */
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.profile img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: 2px solid white;
+    object-fit: cover;
+}
+
+/* Main Section */
+.main-section {
+    background-color:white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: Black;
+}
+.text-box {
+    max-width: 50%;
+}
+.register-btn {
+    background-color:red;
+    color:white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+.register-btn:hover {
+    background-color:#CB0404;
+}
+.main-section img {
+    max-width: 300px;
+}
+
+/* Extra Card Section */
+.extra-card-section {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+    background-color:#ffe5e5;
+}
+.extra-card {
+    background:white;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    padding: 20px;
+    text-align: center;
+    width: 280px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.extra-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+.extra-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+.extra-card h3 {
+    color: red;
+    margin-bottom: 10px;
+}
+.extra-card p {
+    font-size: 14px;
+    color: #333;
+    font-style: italic;
+}
+
+/* About Us Section */
+.about-section {
+    background-color: #ffe5e5;
+    padding: 40px 20px;
+    text-align: center;
+}
+.about-section h2 {
+    margin-bottom: 20px;
+    color: red;
+    font-size: 28px;
+}
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.card {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    padding: 20px;
+    width: 250px;
+    transition: transform 0.3s;
+}
+.card:hover {
+    transform: translateY(-5px);
+}
+.card h3 {
+    color: red;
+    margin-bottom: 10px;
+}
+.card p {
+    color: #333;
+    font-size: 14px;
+}
+
+/* SOS Button */
+.sos-container {
+    text-align: center;
+    margin: 20px 0;
+}
+.sos-btn {
+    background-color:red;
+    color:white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+.sos-btn:hover {
+    background-color:#CB0404;
+}
+
+/* Footer */
+footer {
+    background-color: grey;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blood Donation Registration</title>
+  <style>
+    /* Global Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Full-page Background */
+    body {
+      background: url('https://cdn.pixabay.com/photo/2020/04/23/21/35/blood-donation-5080977_1280.jpg') no-repeat center center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+  /* Navigation Bar */
+  nav {
+    background-color:#E43636;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+  }
+  nav .logo {
+    font-size: 20px;
+    font-weight: bold;
+    color:white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  nav .logo img {
+    width: 40px;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+  }
+  nav ul li {
+    display: inline;
+  }
+  nav ul li a {
+    text-decoration: none;
+    color:white;
+    padding: 8px 12px;
+    transition: background 0.3s, color 0.3s;
+  }
+  nav ul li a:hover {
+    background-color: red;
+    border-radius: 13px;
+    color: white;
+  }
+
+    /* Form Card */
+    .form-card {
+      background: rgba(255, 228, 228, 0.95); /* Faint red box */
+      padding: 25px 30px;
+      border-radius: 15px;
+      width: 420px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      margin-top: 80px;
+    }
+
+    .form-card h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #c62828;
+      font-size: 24px;
+    }
+
+    /* Section Title */
+    .section-title {
+      margin: 15px 0 10px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #c62828;
+      border-bottom: 1px solid #c62828;
+      padding-bottom: 5px;
+    }
+
+    /* Form Inputs */
+    label {
+      display: block;
+      margin: 8px 0 5px;
+      font-size: 14px;
+      color: #333;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      border: 1px solid #c62828;
+      background: #ffecec; /* Faint red for input boxes */
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: #b71c1c;
+      background: #fff5f5;
+    }
+
+    /* Submit Button */
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #c62828;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #b71c1c;
+    }
+  </style>
+</head>
+<body>
+<!-- Navigation -->
+<nav>
+    <div class="logo">
+        <img src="https://cdn-icons-png.flaticon.com/512/2983/2983931.png" alt="logo"> 
+        Quick Blood
+    </div>
+    <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="Login.html">LOGIN</a></li>
+        <li><a href="Search.html">Search DONAR</a></li>
+        <li><a href="#">MY Profile</a></li>
+    </ul>
+</nav>
+  <div class="form-card">
+    <h2>Blood Donation Registration</h2>
+    <form id="registrationForm">
+      
+      <!-- Personal Details -->
+      <div class="section-title">Personal Details</div>
+      <label>First Name:</label>
+      <input type="text" id="firstName" placeholder="Enter First Name" required>
+
+      <label>Last Name:</label>
+      <input type="text" id="lastName" placeholder="Enter Last Name" required>
+
+      <label>Age:</label>
+      <input type="number" id="age" placeholder="Enter Age" min="18" max="60" required>
+
+      <label>Gender:</label>
+      <select id="gender" required>
+        <option value="">Select Gender</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+
+      <label>Date of Birth:</label>
+      <input type="date" id="dob" required>
+
+      <label>Blood Group:</label>
+      <select id="bloodGroup" required>
+        <option value="">Select Blood Group</option>
+        <option>A+</option>
+        <option>A-</option>
+        <option>B+</option>
+        <option>B-</option>
+        <option>AB+</option>
+        <option>AB-</option>
+        <option>O+</option>
+        <option>O-</option>
+      </select>
+
+      <!-- Contact Information -->
+      <div class="section-title">Contact Information</div>
+      <label>Contact No:</label>
+      <input type="tel" id="contactNo" placeholder="Enter Contact No" pattern="[0-9]{10}" required>
+
+      <label>Alternate No:</label>
+      <input type="tel" id="alternateNo" placeholder="Enter Alternate No" pattern="[0-9]{10}">
+
+      <!-- Current Address -->
+      <div class="section-title">Current Address</div>
+      <label>Country:</label>
+      <select id="country" required onchange="loadStates()">
+        <option value="">Select Country</option>
+        <option>India</option>
+        <option>USA</option>
+        <option>UK</option>
+      </select>
+
+      <label>State:</label>
+      <select id="state" required onchange="loadCities()">
+        <option value="">Select State</option>
+      </select>
+
+      <label>City:</label>
+      <select id="city" required>
+        <option value="">Select City</option>
+      </select>
+
+      <button type="submit">Register</button>
+    </form>
+  </div>
+
+  <script>
+    // State and City Data
+    const stateData = {
+      "India": ["Maharashtra", "Karnataka", "Delhi"],
+      "USA": ["California", "Texas", "Florida"],
+      "UK": ["London", "Manchester", "Liverpool"]
+    };
+
+    const cityData = {
+      "Maharashtra": ["Mumbai", "Pune", "Nagpur"],
+      "Karnataka": ["Bangalore", "Mysore", "Mangalore"],
+      "Delhi": ["New Delhi", "Dwarka", "Noida"],
+      "California": ["Los Angeles", "San Francisco", "San Diego"],
+      "Texas": ["Houston", "Dallas", "Austin"],
+      "Florida": ["Miami", "Orlando", "Tampa"],
+      "London": ["Central London", "East London", "West London"],
+      "Manchester": ["City Centre", "Salford", "Bolton"],
+      "Liverpool": ["City Centre", "Anfield", "Woolton"]
+    };
+
+    // Load States
+    function loadStates() {
+      const country = document.getElementById("country").value;
+      const stateSelect = document.getElementById("state");
+      stateSelect.innerHTML = "<option value=''>Select State</option>";
+
+      if (stateData[country]) {
+        stateData[country].forEach(state => {
+          let option = document.createElement("option");
+          option.value = state;
+          option.text = state;
+          stateSelect.appendChild(option);
+        });
+      }
+      document.getElementById("city").innerHTML = "<option value=''>Select City</option>";
+    }
+
+    // Load Cities
+    function loadCities() {
+      const state = document.getElementById("state").value;
+      const citySelect = document.getElementById("city");
+      citySelect.innerHTML = "<option value=''>Select City</option>";
+
+      if (cityData[state]) {
+        cityData[state].forEach(city => {
+          let option = document.createElement("option");
+          option.value = city;
+          option.text = city;
+          citySelect.appendChild(option);
+        });
+      }
+    }
+
+    // Form Submission
+    document.getElementById("registrationForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      alert("Registration Successful! Thank you for saving lives.");
+    });
+  </script>
+</body>
+</html>

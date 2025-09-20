@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickBlood – Emergency Blood Donor Finder</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* Global Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background: hsl(0, 0%, 98%);
+      color: #333;
+    }
+
+    /* Navbar */
+    nav {
+      background: #b30000;
+      color: white;
+      padding: 15px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      gap: 30px;
+    }
+    nav h1 {
+      font-size: 22px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      padding: 5px 10px;
+      transition: background 0.3s ease, color 0.3s ease;
+      border-radius: 5px;
+    }
+    nav ul li a:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffcccc;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      background: url("https://www.shutterstock.com/image-vector/blood-donation-illustration-concept-bag-600nw-2156013083.jpg") no-repeat center center/cover;
+      color: white;
+      height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-overlay {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      max-width: 500px;
+    }
+    .hero-overlay h2 {
+      margin-bottom: 15px;
+      font-size: 28px;
+    }
+    .hero-overlay p {
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+    .hero-overlay button {
+      background: #ff4d4d;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+    .hero-overlay button:hover {
+      background: #cc0000;
+      transform: scale(1.05);
+    }
+
+    /* Features Section */
+    .features {
+      padding: 50px 20px;
+      text-align: center;
+      background: #fff;
+    }
+    .features h2 {
+      color: #b30000;
+      margin-bottom: 30px;
+      font-size: 28px;
+    }
+    .feature-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      text-align: center;
+    }
+    .card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+    }
+    .card h3 {
+      color: #800000;
+      margin-bottom: 10px;
+    }
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    /* About Section */
+    .about {
+      padding: 50px 20px;
+      background: #fff5f5;
+      text-align: center;
+    }
+    .about h2 {
+      color: #b30000;
+      margin-bottom: 15px;
+      font-size: 28px;
+    }
+    .about p {
+      max-width: 700px;
+      margin: auto;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    /* Contact Section */
+    .contact {
+      padding: 50px 20px;
+      background: #fff;
+      text-align: center;
+    }
+    .contact h2 {
+      color: #b30000;
+      margin-bottom: 15px;
+      font-size: 28px;
+    }
+    .contact p {
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    /* Footer */
+    footer {
+      background: #b30000;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    .social-icons {
+      margin: 10px 0;
+    }
+    .social-icons a {
+      color: white;
+      margin: 0 10px;
+      font-size: 22px;
+      transition: 0.3s;
+    }
+    .social-icons a:hover {
+      color: #ffcccc;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .hero-overlay h2 { font-size: 22px; }
+      nav ul { gap: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <h1>QuickBlood</h1>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-overlay">
+      <h2>Can I Donate Blood?</h2>
+      <p>"Every drop of blood counts.
+Your donation can save lives in an instant.
+Be the reason someone smiles today.
+Donate blood, spread hope, and make a difference."</p>
+      <button onclick="window.location.href='Reg.html'">Register</button>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <h2>Key Features</h2>
+    <div class="feature-box">
+      <div class="card" onclick="window.location.href='Search.html'">
+        <h3>🧭 Donor Locator</h3>
+        <p>Find nearby blood donors in real-time using GPS location.</p>
+        <img src="https://media.istockphoto.com/id/1486760130/vector/blood-donor-concept.jpg?s=612x612&w=0&k=20&c=g46maNtj1STHr-SnieDGUjQnQ-Evk-07jmDFdCbpoO0=" alt="Donor Locator">
+      </div>
+      <div class="card" onclick="window.location.href='Donation.html'">
+        <h3>🩸 Blood Donation Centers</h3>
+        <p>You can search various blood donation Centers in your area</p>
+        <img src="https://media.istockphoto.com/id/1446660489/vector/blood-donation-concept.jpg?s=170667a&w=is&k=20&c=hgV98jQh-m4_2aGni4PcSFvvQtgdcI_4pzawi9UVjFM=" alt="Blood Group">
+      </div>
+      <div class="card" onclick="window.location.href='gps.html'">
+        <h3>📍 GPS Integration</h3>
+        <p>Locate donors instantly with map-based navigation and directions.</p>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSy3trmtUdrcc_Z9JCzilsvd1HMcu3PdHBs4A&s" alt="GPS Integration">
+      </div>
+      <div class="card" onclick="window.location.href='#SOS'">
+        <h3>🚨 SOS System</h3>
+        <p>One-tap emergency SOS button to alert nearby donors quickly.</p>
+        <img src="https://img.freepik.com/free-vector/alarm-notification-concept-illustration_114360-2681.jpg" alt="SOS System">
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <h2>About QuickBlood</h2>
+    <p>In emergency situations, every second counts. QuickBlood was developed to solve the critical problem of delays in blood donation. By combining donor databases, GPS technology, and instant alerts, QuickBlood helps patients and families save valuable time during crises.</p>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <p>📧 Email: support@quickblood.com</p>
+    <p>📍 Location: Pune, India</p>
+    <p>☎ Phone: +91 9876543210</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 QuickBlood. All Rights Reserved.</p>
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="mailto:support@quickblood.com"><i class="fas fa-envelope"></i></a>
+      <a href="tel:+919876543210"><i class="fas fa-phone"></i></a>
+    </div>
+  </footer>
+
+</body>
+</html>

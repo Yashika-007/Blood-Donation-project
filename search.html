@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search Blood Donor</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #ffe6e6;
+        margin: 0;
+    }
+
+    /* Navigation Bar */
+    nav {
+        background-color:#E43636;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 20px;
+        color: white;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+    }
+    nav .logo {
+        font-size: 20px;
+        font-weight: bold;
+        color:white;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    nav .logo img {
+        width: 40px;
+    }
+    nav ul {
+        list-style: none;
+        display: flex;
+        gap: 20px;
+    }
+    nav ul li {
+        display: inline;
+    }
+    nav ul li a {
+        text-decoration: none;
+        color:white;
+        padding: 8px 12px;
+        transition: background 0.3s, color 0.3s;
+    }
+    nav ul li a:hover {
+        background-color: red;
+        border-radius: 13px;
+        color: white;
+    }
+
+    /* Page Content */
+    main {
+        margin-top: 90px; /* Push content below navbar */
+        padding: 20px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #b30000;
+    }
+
+    .search-box {
+        max-width: 600px;
+        margin: 20px auto;
+        background: #fff0f0;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    select, button {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+    th, td {
+        padding: 10px;
+        border: 1px solid #ccc;
+        text-align: center;
+    }
+    button.request-btn {
+        background-color: #b30000;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 5px;
+        padding: 5px 10px;
+    }
+    button.request-btn:disabled {
+        background-color: grey;
+        cursor: not-allowed;
+    }
+</style>
+</head>
+<body>
+<!-- Navigation -->
+<nav>
+    <div class="logo">
+        <img src="https://cdn-icons-png.flaticon.com/512/2983/2983931.png" alt="logo"> 
+        Quick Blood
+    </div>
+    <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="Login.html">LOGIN</a></li>
+        <li><a href="Search.html">Search DONAR</a></li>
+    </ul>
+</nav>
+
+<main>
+    <h1>Search Blood Donor</h1>
+
+    <div class="search-box">
+        <label for="state">Select State:</label>
+        <select id="state">
+            <option value="">--Select State--</option>
+            <option value="Maharashtra">Maharashtra</option>
+            <option value="Karnataka">Karnataka</option>
+            <option value="Tamil Nadu">Tamil Nadu</option>
+        </select>
+
+        <label for="city">Select City:</label>
+        <select id="city">
+            <option value="">--Select City--</option>
+        </select>
+
+        <label for="bloodGroup">Select Blood Group:</label>
+        <select id="bloodGroup">
+            <option value="">--Select Blood Group--</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+        </select>
+
+        <button id="searchBtn">Search</button>
+    </div>
+
+    <div id="result"></div>
+</main>
+
+<script>
+const citiesByState = {
+    "Maharashtra": ["Mumbai", "Pune", "Nagpur"],
+    "Karnataka": ["Bangalore", "Mysore", "Mangalore"],
+    "Tamil Nadu": ["Chennai", "Coimbatore", "Madurai"]
+};
+
+// Sample donors data
+const donors = [
+    {name: "Rohan", age: 28, gender: "Male", city: "Mumbai", state: "Maharashtra", bloodGroup: "A+"},
+    {name: "Sita", age: 25, gender: "Female", city: "Pune", state: "Maharashtra", bloodGroup: "B+"},
+    {name: "Kiran", age: 30, gender: "Male", city: "Bangalore", state: "Karnataka", bloodGroup: "O+"},
+    {name: "Anita", age: 27, gender: "Female", city: "Chennai", state: "Tamil Nadu", bloodGroup: "AB+"}
+];
+
+// Populate city based on state selection
+document.getElementById("state").addEventListener("change", function() {
+    const state = this.value;
+    const citySelect = document.getElementById("city");
+    citySelect.innerHTML = '<option value="">--Select City--</option>';
+    if (state && citiesByState[state]) {
+        citiesByState[state].forEach(city => {
+            const option = document.createElement("option");
+            option.value = city;
+            option.textContent = city;
+            citySelect.appendChild(option);
+        });
+    }
+});
+
+// Search function
+document.getElementById("searchBtn").addEventListener("click", function() {
+    const state = document.getElementById("state").value;
+    const city = document.getElementById("city").value;
+    const bloodGroup = document.getElementById("bloodGroup").value;
+
+    const resultDiv = document.getElementById("result");
+    const filtered = donors.filter(d => 
+        d.state === state && d.city === city && d.bloodGroup === bloodGroup
+    );
+
+    if(filtered.length === 0) {
+        resultDiv.innerHTML = "<p style='color:red; text-align:center;'>No Blood Donor Found</p>";
+        return;
+    }
+
+    let tableHTML = `<table>
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>City</th>
+            <th>State</th>
+            <th>Request</th>
+        </tr>`;
+    filtered.forEach(d => {
+        tableHTML += `<tr>
+            <td>${d.name}</td>
+            <td>${d.age}</td>
+            <td>${d.gender}</td>
+            <td>${d.city}</td>
+            <td>${d.state}</td>
+            <td><button class="request-btn" onclick="requestBlood('${d.name}', this)">Request</button></td>
+        </tr>`;
+    });
+    tableHTML += `</table>`;
+    resultDiv.innerHTML = tableHTML;
+});
+
+// Request Blood
+function requestBlood(name, btn) {
+    if(confirm(`Send blood request to ${name}?`)) {
+        btn.textContent = "Requested";
+        btn.disabled = true;
+        alert(`${name} has received your request!`);
+    }
+}
+</script>
+
+</body>
+</html>

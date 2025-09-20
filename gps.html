@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Blood - GPS Location</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    nav {
+      background-color: #E43636;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      color: white;
+    }
+    nav .logo {
+      display: flex;
+      align-items: center;
+      font-size: 20px;
+      font-weight: bold;
+      gap: 10px;
+    }
+    nav img {
+      width: 40px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 12px;
+    }
+    nav ul li a:hover {
+      background: red;
+      border-radius: 10px;
+    }
+
+    h1 {
+      margin: 20px 0;
+      color: #b30000;
+    }
+
+    #map {
+      height: 500px;
+      width: 100%;
+      border: 2px solid #E43636;
+    }
+
+    button {
+      background-color: #E43636;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #b30000;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="logo">
+    <img src="https://cdn-icons-png.flaticon.com/512/2983/2983931.png" alt="logo">
+    Quick Blood
+  </div>
+  <ul>
+    <li><a href="index.html">HOME</a></li>
+    <li><a href="Search.html">SEARCH</a></li>
+    <li><a href="sos.html">SOS</a></li>
+  </ul>
+</nav>
+
+<h1>📍 Your Current Location</h1>
+<button onclick="getLocation()">Get My Location</button>
+
+<div id="map"></div>
+
+<script>
+let map, marker;
+
+function initMap(lat, lng) {
+  const location = { lat: lat, lng: lng };
+  map = new google.maps.Map(document.getElementById("map"), {
+    zoom: 15,
+    center: location,
+  });
+  marker = new google.maps.Marker({
+    position: location,
+    map: map,
+    title: "You are here!"
+  });
+}
+
+function getLocation() {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(showPosition, showError);
+  } else {
+    alert("Geolocation is not supported by this browser.");
+  }
+}
+
+function showPosition(position) {
+  const lat = position.coords.latitude;
+  const lng = position.coords.longitude;
+  initMap(lat, lng);
+}
+
+function showError(error) {
+  switch(error.code) {
+    case error.PERMISSION_DENIED:
+      alert("User denied the request for Geolocation.");
+      break;
+    case error.POSITION_UNAVAILABLE:
+      alert("Location information is unavailable.");
+      break;
+    case error.TIMEOUT:
+      alert("The request to get user location timed out.");
+      break;
+    case error.UNKNOWN_ERROR:
+      alert("An unknown error occurred.");
+      break;
+  }
+}
+</script>
+
+<!-- Google Maps API -->
+<script async defer src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY"></script>
+
+</body>
+</html>

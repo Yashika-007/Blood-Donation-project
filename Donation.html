@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Donor Search</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color:#E43636;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+        nav .logo {
+            font-size: 20px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        nav .logo img {
+            width: 40px;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color:white;
+            padding: 8px 12px;
+            transition: background 0.3s, color 0.3s;
+        }
+        nav ul li a:hover {
+            background-color: red;
+            border-radius: 13px;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 100px 20px 20px 20px; /* padding-top to avoid overlap with navbar */
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #b71c1c;
+            margin-bottom: 20px;
+        }
+
+        .search-container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        label {
+            display: block;
+            margin: 10px 0 5px;
+            font-weight: bold;
+        }
+
+        select, button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: #b71c1c;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #d32f2f;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: #fff;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: #b71c1c;
+            color: white;
+        }
+
+        .no-result {
+            text-align: center;
+            color: #b71c1c;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <div class="logo">
+        <img src="https://cdn-icons-png.flaticon.com/512/2983/2983931.png" alt="logo"> 
+        Quick Blood
+    </div>
+    <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="Login.html">LOGIN</a></li>
+        <li><a href="Search.html">Search DONAR</a></li>
+        <li><a href="Reg.html">REGISTER</a></li>
+    </ul>
+</nav>
+
+<div class="main-content">
+    <h1>Blood Donation Centers</h1>
+
+    <div class="search-container">
+        <label for="state">State:</label>
+        <select id="state">
+            <option value="">Select State</option>
+            <option value="Maharashtra">Maharashtra</option>
+            <option value="Karnataka">Karnataka</option>
+            <option value="Delhi">Delhi</option>
+        </select>
+
+        <label for="city">City:</label>
+        <select id="city">
+            <option value="">Select City</option>
+        </select>
+
+        <button onclick="searchDonors()">Search</button>
+    </div>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    // Cities data
+    const cities = {
+        "Maharashtra": ["Mumbai", "Pune", "Nagpur"],
+        "Karnataka": ["Bengaluru", "Mysuru", "Mangalore"],
+        "Delhi": ["New Delhi", "Dwarka", "Rohini"]
+    };
+
+    // Blood banks data
+    const bloodBanks = [
+        {state: "Maharashtra", city: "Mumbai", name: "Mumbai Blood Bank", address: "123 Mumbai St", pincode: "400001", email: "mumbai@bloodbank.com", website: "www.mumbaibloodbank.com", contact: "022-12345678"},
+        {state: "Maharashtra", city: "Pune", name: "Pune Blood Center", address: "456 Pune Rd", pincode: "411001", email: "pune@bloodbank.com", website: "www.punebloodcenter.com", contact: "020-98765432"},
+        {state: "Delhi", city: "New Delhi", name: "Delhi Blood Bank", address: "789 Delhi Ave", pincode: "110001", email: "delhi@bloodbank.com", website: "www.delhibloodbank.com", contact: "011-11223344"}
+    ];
+
+    // Populate city dropdown based on state
+    const stateSelect = document.getElementById('state');
+    const citySelect = document.getElementById('city');
+
+    stateSelect.addEventListener('change', function() {
+        citySelect.innerHTML = '<option value="">Select City</option>';
+        const selectedState = this.value;
+        if(cities[selectedState]){
+            cities[selectedState].forEach(city => {
+                const option = document.createElement('option');
+                option.value = city;
+                option.textContent = city;
+                citySelect.appendChild(option);
+            });
+        }
+    });
+
+    // Search function
+    function searchDonors() {
+        const state = stateSelect.value;
+        const city = citySelect.value;
+        const resultDiv = document.getElementById('result');
+
+        if(!state || !city){
+            alert("Please select both state and city.");
+            return;
+        }
+
+        const filtered = bloodBanks.filter(bank => bank.state === state && bank.city === city);
+
+        if(filtered.length === 0){
+            resultDiv.innerHTML = '<div class="no-result">No Blood donation center found</div>';
+            return;
+        }
+
+        let table = '<table><tr><th>Blood Bank Name</th><th>Address</th><th>Pincode</th><th>Email</th><th>Website</th><th>Contact No</th></tr>';
+        filtered.forEach(bank => {
+            table += `<tr>
+                        <td>${bank.name}</td>
+                        <td>${bank.address}</td>
+                        <td>${bank.pincode}</td>
+                        <td>${bank.email}</td>
+                        <td><a href="https://${bank.website}" target="_blank">${bank.website}</a></td>
+                        <td>${bank.contact}</td>
+                      </tr>`;
+        });
+        table += '</table>';
+
+        resultDiv.innerHTML = table;
+    }
+</script>
+
+</body>
+</html>
